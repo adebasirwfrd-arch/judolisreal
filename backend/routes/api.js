@@ -12,6 +12,7 @@ const {
     sendPolicyApply, sendLockdownOn, sendLockdownOff, sendStatusPing,
 } = require('../services/fcm');
 const { clearOnDeviceOnline } = require('../services/staleOfflineCooldown');
+const { shouldSendBlockAction } = require('../services/blockActionCooldown');
 
 /** Online jika heartbeat dalam N menit (default 10). */
 const ONLINE_WINDOW_MS = (parseInt(process.env.ONLINE_WINDOW_MINUTES, 10) || 10) * 60 * 1000;
@@ -79,11 +80,16 @@ router.post('/log', async (req, res) => {
 
         if (detectedJudi) {
             console.log(`[API] 🚨 BLOCK TRIGGERED (${blockType}) from ${deviceId}: ${url}`);
-            const emailSuccess = await sendLogToEmail(device.wa_number, logData, blockType);
-            if (!emailSuccess) {
-                console.error(`[API] ❌ Email Alert FAILED for ${deviceId} (${blockType}).`);
+            // Cooldown: accessibility sering kirim URL yang sama berkali-kali → spam lock/email
+            if (shouldSendBlockAction(deviceId, url)) {
+                const emailSuccess = await sendLogToEmail(device.wa_number, logData, blockType);
+                if (!emailSuccess) {
+                    console.error(`[API] ❌ Email Alert FAILED for ${deviceId} (${blockType}).`);
+                }
+                await sendFCM(deviceId, 'block', { url });
+            } else {
+                console.log(`[API] Block action cooldown aktif untuk ${deviceId} / ${url}`);
             }
-            await sendFCM(deviceId, 'block', { url });
         } else if (url) {
             console.log(`[API] ℹ️ Web Activity (Allowed) from ${deviceId}: ${url}`);
             await sendLogToEmail(device.wa_number, logData, 'none');

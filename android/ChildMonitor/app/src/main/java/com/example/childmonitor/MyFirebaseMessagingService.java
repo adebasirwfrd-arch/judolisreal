@@ -165,11 +165,22 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
         sendBroadcast(intent);
     }
 
+    private long lastBlockLockMs = 0;
+    private static final long BLOCK_LOCK_COOLDOWN_MS = 90_000L;
+
     private void handleBlockCommand(String url) {
-        // VPN internal kita: biarkan filter jaringan. VPN pihak ketiga: anak mem-bypass → kunci.
+        // Cooldown: FCM block bisa datang berkali-kali dari log URL berulang
+        long now = System.currentTimeMillis();
+        if (now - lastBlockLockMs < BLOCK_LOCK_COOLDOWN_MS) {
+            Log.d("FCM", "block/lock cooldown — skip lockNow for " + url);
+            return;
+        }
+        // VPN internal kita: biarkan filter jaringan. VPN pihak ketiga / tanpa VPN: kunci.
         if (VpnStatus.isThirdPartyVpnActive(this)) {
+            lastBlockLockMs = now;
             lockDevice();
         } else if (!VpnStatus.isVpnActive(this)) {
+            lastBlockLockMs = now;
             lockDevice();
         }
     }
