@@ -9,7 +9,8 @@ const { sendEmailAlert } = require('./services/emailNotifier');
 const { shouldSendStaleEmail, recordStaleEmailSent } = require('./services/staleOfflineCooldown');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+/** HF Spaces = 7860; Fly/Railway set PORT via platform env. */
+const PORT = Number(process.env.PORT) || 7860;
 
 // ============================================================
 // Middleware
@@ -84,6 +85,11 @@ app.get('/api/health', (req, res) => {
 const STALE_OFFLINE_MS = (parseInt(process.env.STALE_OFFLINE_MINUTES, 10) || 15) * 60 * 1000;
 
 cron.schedule('*/5 * * * *', async () => {
+    // Jangan spam email di cold start (server baru hidup < 2 menit)
+    if (process.uptime() < 120) {
+        console.log('[CRON] Skip stale check (startup grace)');
+        return;
+    }
     console.log('[CRON] Checking device heartbeats...');
     const threshold = Date.now() - STALE_OFFLINE_MS;
     const mins = Math.round(STALE_OFFLINE_MS / 60000);
@@ -110,11 +116,12 @@ cron.schedule('*/5 * * * *', async () => {
 });
 
 // ============================================================
-// Start server
+// Start server — bind 0.0.0.0 agar health-check HF Spaces lulus
 // ============================================================
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
     console.log('='.repeat(50));
     console.log(`  Child Monitor Backend Server`);
+    console.log(`  Listening: 0.0.0.0:${PORT}`);
     console.log(`  Dashboard: http://localhost:${PORT}`);
     console.log(`  API:       http://localhost:${PORT}/api`);
     console.log(`  Time: ${new Date().toLocaleString('id-ID')}`);
