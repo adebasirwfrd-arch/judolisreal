@@ -196,14 +196,27 @@ async function deleteBlockedDomain(domain) {
   return data;
 }
 
-// Seed initial blocklist
+/** Domain dewasa yang tidak boleh ada di blocklist anti-judol. */
+const PORN_DOMAINS_PURGE = [
+  'pornhub.com', 'www.pornhub.com', 'xvideos.com', 'www.xvideos.com',
+  'xnxx.com', 'xhamster.com', 'redtube.com', 'youporn.com', 'spankbang.com',
+  'bokep.com', 'bokepindo.com', 'pornhd.com', 'tube8.com', 'beeg.com',
+];
+
+// Seed initial blocklist (judol only) + buang entri bokep lama
 async function seedBlocklist() {
   try {
+    for (const bad of PORN_DOMAINS_PURGE) {
+      try {
+        await deleteBlockedDomain(bad.replace(/^www\./, ''));
+        await deleteBlockedDomain(bad);
+      } catch (_) { /* ignore */ }
+    }
     const domains = require('../judi-domains.json');
     for (const domain of domains) {
       await insertBlockedDomain(domain);
     }
-    console.log(`[DB] Seeded ${domains.length} domains to blocklist`);
+    console.log(`[DB] Seeded ${domains.length} judol domains; purged adult domains from blocklist`);
   } catch (err) {
     console.warn('[DB] Could not seed blocklist:', err.message);
   }
