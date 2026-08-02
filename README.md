@@ -38,7 +38,7 @@ Set di panel Fly/Railway (atau copy `backend/.env.example` → `backend/.env`).
 
 ## Supabase keep-alive (GitHub Actions)
 
-Agar project Supabase gratis tidak auto-pause: workflow cron tiap ~3 hari  
+Agar project Supabase gratis tidak auto-pause: workflow cron **setiap hari**  
 (`.github/workflows/supabase-keepalive.yml`). Set secret `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` di GitHub Actions. Detail: `backend/DEPLOY_ALWAYS_ON.md`.
 
 ## ChildMonitor di HP anak (tanpa USB / tanpa ikon di launcher)

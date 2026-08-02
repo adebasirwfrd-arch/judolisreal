@@ -9,8 +9,8 @@ name: Supabase keep-alive
 
 on:
   schedule:
-    # Setiap ~3 hari, jam 01:00 UTC (~08:00 WIB)
-    - cron: "0 1 */3 * *"
+    # Setiap hari, jam 01:00 UTC (~08:00 WIB)
+    - cron: "0 1 * * *"
   workflow_dispatch:
 
 jobs:

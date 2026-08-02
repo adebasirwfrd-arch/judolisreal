@@ -48,7 +48,7 @@ Hugging Face Space gratis sering **idle/hibernate**. Monitoring anak butuh API y
 
 Supabase **free** bisa **pause** jika lama tidak ada query. Workflow  
 [`.github/workflows/supabase-keepalive.yml`](../.github/workflows/supabase-keepalive.yml)  
-jalan **setiap ~3 hari** (dan bisa dijalankan manual) untuk `GET /rest/v1/devices`.
+jalan **setiap hari** (dan bisa dijalankan manual) untuk `GET /rest/v1/devices`.
 
 1. Push repo ke GitHub (jika belum).
 2. Repo → **Settings → Secrets and variables → Actions** → tambah:
