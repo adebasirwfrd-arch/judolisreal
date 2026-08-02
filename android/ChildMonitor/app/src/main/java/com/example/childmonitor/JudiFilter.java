@@ -31,20 +31,27 @@ public class JudiFilter {
             "gambling", "taruhan", "bandar", "jackpot", "scatter", "gacor",
             "maxwin", "pragmatic", "pgsoft", "livecasino", "sportsbook",
             "roulette", "blackjack", "baccarat", "sicbo", "judol",
-            "slotgacor", "cuan"
+            "slotgacor", "cuan",
+            "sbobet", "mansion88", "m88", "w88", "fun88", "we88", "md88",
+            "bk8", "dafabet", "cmd368", "ibcbet", "maxbet", "188bet",
+            "longfu88", "kawanslot", "naga303", "dewapoker", "idnpoker",
+            "joker123", "mpo88", "parimatch", "paripesa", "1xbet", "1win",
+            "mostbet", "melbet", "roobet", "bcgame"
     );
 
     /** Fallback lokal (anti-judol saja — bukan antibokep). Full list dari server /api/blocklist. */
     private static final List<String> JUDI_DOMAINS = Arrays.asList(
             "sbobet.com", "ibcbet.com", "maxbet.com", "188bet.com",
             "bet365.com", "1xbet.com", "22bet.com", "melbet.com",
-            "m88.com", "w88.com", "fun88.com", "dafabet.com", "cmd368.com",
+            "m88.com", "w88.com", "fun88.com", "we88.com", "md88.com",
+            "dafabet.com", "cmd368.com", "bk8.com", "bk8.plus", "longfu88.com",
             "poker88.com", "idnpoker.com", "dewapoker.com", "pokerstars.com",
             "togel.com", "togel4d.com", "totobet.com", "indotogel.com",
             "slot88.com", "joker123.com", "joker388.com", "slotgacor.com",
             "judionline.com", "judibola.com", "pragmaticplay.com", "pgsoft.com",
             "bonanza88.com", "mpo88.com", "ole777.com", "stake.com", "bc.game",
-            "mostbet.com", "bheestybaulk.top", "aungudie.com", "zlink.fun"
+            "mostbet.com", "kawanslot.com", "naga303.com", "parimatch.com",
+            "1win.com", "roobet.com", "bheestybaulk.top", "aungudie.com", "zlink.fun"
     );
 
     /**

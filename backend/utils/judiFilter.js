@@ -7,6 +7,12 @@ const JUDI_KEYWORDS = [
     'maxwin', 'rtp', 'pragmatic', 'pgsoft', 'livecasino', 'sportsbook',
     'roulette', 'blackjack', 'baccarat', 'sicbo', 'dragontiger',
     'slotgacor', 'judol', 'cuan',
+    // Brand mirror / SEO clone (hostname mengandung nama brand)
+    'sbobet', 'mansion88', 'm88', 'w88', 'fun88', 'we88', 'md88',
+    'bk8', 'dafabet', 'cmd368', 'ibcbet', 'maxbet', '188bet',
+    'longfu88', 'kawanslot', 'naga303', 'dewapoker', 'idnpoker',
+    'joker123', 'mpo88', 'parimatch', 'paripesa', '1xbet', '1win',
+    'mostbet', 'melbet', 'roobet', 'bcgame',
 ];
 
 // Cache blocklist in memory, refresh periodically
@@ -43,7 +49,11 @@ async function checkUrlBlock(url) {
         }
 
         const parsedUrl = new URL(normalizedUrl);
-        const host = parsedUrl.hostname.toLowerCase();
+        // Strip Bidi/zero-width marks + leading www.
+        const host = parsedUrl.hostname
+            .toLowerCase()
+            .replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\u200b]/g, '')
+            .replace(/^www\./, '');
 
         // 1. Cek exact match dengan blocklist database (Blokir Manual)
         if (cachedDomains.includes(host)) return { isBlocked: true, type: 'manual' };
